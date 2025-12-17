@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wisdom Blood Donor</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS VARIABLES --- */
+        :root {
+            --bg-body: #f8f9fa;       
+            --bg-card: #ffffff;       
+            --primary: #e63946;       
+            --primary-dark: #d00000;  
+            --accent: #457b9d;        
+            --text-main: #1d3557;     
+            --text-muted: #6c757d;    
+            --border: #e9ecef;       
+            --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.05); 
+            --shadow-hover: 0 15px 35px rgba(230, 57, 70, 0.15);
+            --font-main: 'Poppins', sans-serif;
+            --gradient-red: linear-gradient(135deg, #e63946 0%, #c1121f 100%);
+            --gradient-soft: linear-gradient(135deg, #fff5f5 0%, #ffffff 100%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: var(--font-main); }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0); }
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.04);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i { color: var(--primary); }
+
+        .nav-links { display: flex; gap: 20px; }
+
+        .nav-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .nav-btn:hover, .nav-btn.active { color: var(--primary); font-weight: 600; }
+        .nav-btn::after {
+            content: ''; position: absolute; width: 0; height: 2px;
+            bottom: -5px; left: 0; background-color: var(--primary);
+            transition: width 0.3s;
+        }
+        .nav-btn.active::after, .nav-btn:hover::after { width: 100%; }
+
+        .btn-cta-nav {
+            background: var(--gradient-red);
+            color: white !important;
+            padding: 8px 20px;
+            border-radius: 50px;
+            box-shadow: 0 4px 10px rgba(230, 57, 70, 0.3);
+        }
+        .btn-cta-nav::after { display: none; }
+        .btn-cta-nav:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(230, 57, 70, 0.4); }
+
+        .menu-toggle { display: none; font-size: 1.5rem; color: var(--text-main); cursor: pointer; }
+
+        /* --- SECTIONS --- */
+        .section { display: none; padding: 60px 5%; min-height: 80vh; animation: fadeIn 0.6s ease-out; }
+        .section.active { display: block; }
+
+        /* --- HEADINGS & TEXT --- */
+        .section-header { text-align: center; max-width: 750px; margin: 0 auto 50px; }
+        .section-header h1 { font-size: 3rem; line-height: 1.2; margin-bottom: 15px; color: var(--text-main); }
+        .section-header h1 span { background: var(--gradient-red); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800; }
+        .section-header p { color: var(--text-muted); font-size: 1.1rem; }
+        .section-title { font-size: 2rem; text-align: center; margin-bottom: 40px; color: var(--text-main); }
+
+        /* --- BUTTONS --- */
+        .btn-primary {
+            background: var(--gradient-red);
+            color: white;
+            border: none;
+            padding: 14px 35px;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: 0 5px 15px rgba(230, 57, 70, 0.3);
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(230, 57, 70, 0.4); }
+
+        /* --- FEATURES & GRIDS --- */
+        .card-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-bottom: 60px; }
+
+        .feature-card {
+            background: var(--bg-card);
+            padding: 40px 25px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid var(--border);
+            transition: 0.3s;
+        }
+        .feature-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-hover); border-color: transparent; }
+
+        .icon-box {
+            font-size: 2.5rem; color: var(--primary); margin-bottom: 20px;
+            background: rgba(230, 57, 70, 0.08); width: 70px; height: 70px;
+            line-height: 70px; border-radius: 50%; margin-left: auto; margin-right: auto;
+        }
+
+        /* --- VISION SECTION --- */
+        .vision-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            padding: 20px 0;
+            margin-bottom: 80px;
+            flex-wrap: wrap;
+        }
+
+        .vision-text {
+            flex: 1;
+            min-width: 300px;
+            animation: slideInLeft 1s ease-out;
+        }
+
+        .vision-visual {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            animation: slideInRight 1s ease-out;
+        }
+
+        .badge-pill {
+            background: rgba(230, 57, 70, 0.1);
+            color: var(--primary);
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .vision-text h2 {
+            font-size: 2.5rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: var(--text-main);
+        }
+
+        .vision-text h2 span {
+            color: var(--primary);
+            position: relative;
+            z-index: 1;
+        }
+        .vision-text h2 span::after {
+            content: ''; position: absolute; bottom: 5px; left: 0; width: 100%; height: 8px;
+            background: rgba(230, 57, 70, 0.2); z-index: -1; border-radius: 4px;
+        }
+
+        .vision-text p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 30px;
+            max-width: 90%;
+        }
+
+        .stats-row { display: flex; gap: 40px; }
+        .stat-item h3 { font-size: 2rem; color: var(--text-main); margin-bottom: 0; }
+        .stat-item small { color: var(--text-muted); font-size: 0.9rem; }
+
+        .blob-image {
+            width: 400px; height: 400px;
+            border-radius: 64% 36% 27% 73% / 55% 58% 42% 45%; 
+            overflow: hidden;
+            box-shadow: 20px 20px 60px rgba(0,0,0,0.1);
+            transition: all 0.5s ease;
+            position: relative;
+        }
+        .blob-image img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.1); }
+        .vision-visual:hover .blob-image {
+            border-radius: 45% 55% 70% 30% / 40% 40% 60% 60%;
+            transform: translateY(-5px);
+        }
+
+        .floating-card {
+            position: absolute; bottom: 40px; left: 20px;
+            background: white; padding: 15px 25px; border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            display: flex; align-items: center; gap: 12px;
+            animation: float 3s ease-in-out infinite;
+        }
+        .floating-card i { font-size: 1.5rem; color: #2a9d8f; }
+        .floating-card span { font-weight: 600; color: var(--text-main); font-size: 0.95rem; }
+
+        /* --- ELIGIBILITY SECTION --- */
+        .eligibility-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+            margin-bottom: 80px;
+        }
+
+        .eligibility-card {
+            background: white;
+            padding: 30px 25px;
+            border-radius: 24px;
+            border: 1px solid rgba(0,0,0,0.03);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: default;
+            text-align: center;
+        }
+
+        .eligibility-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(230, 57, 70, 0.1);
+            border-color: rgba(230, 57, 70, 0.3);
+        }
+
+        .eli-icon {
+            width: 60px; height: 60px;
+            background: rgba(230, 57, 70, 0.08);
+            color: var(--primary);
+            border-radius: 16px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; margin-bottom: 20px;
+            transition: 0.3s;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .eligibility-card:hover .eli-icon {
+            background: var(--gradient-red);
+            color: white;
+            transform: rotateY(180deg);
+        }
+
+        .eligibility-card h4 { font-size: 1.2rem; margin-bottom: 10px; color: var(--text-main); }
+        .eligibility-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
+
+
+        /* --- UPDATED HEROES SECTION --- */
+        .heroes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+        
+        .hero-card {
+            background: white;
+            border-radius: 24px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            transition: all 0.4s ease;
+            text-align: center;
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .hero-card:hover { 
+            transform: translateY(-12px) scale(1.02); 
+            box-shadow: 0 20px 40px rgba(230, 57, 70, 0.12);
+            border-color: rgba(230, 57, 70, 0.3);
+        }
+
+        .hero-icon-bubble {
+            width: 90px; height: 90px;
+            border-radius: 50%;
+            background: var(--gradient-soft);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 25px;
+            box-shadow: inset 0 0 20px rgba(230, 57, 70, 0.05);
+            transition: 0.4s;
+        }
+
+        .hero-card:hover .hero-icon-bubble {
+            background: var(--gradient-red);
+            color: white;
+            transform: rotate(10deg);
+        }
+
+        .hero-card h3 { font-size: 1.3rem; margin-bottom: 10px; color: var(--text-main); }
+        
+        .hero-badge-modern {
+            background: rgba(230, 57, 70, 0.1);
+            color: var(--primary);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 5px 15px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        /* --- UPDATED STORY CARDS --- */
+        .stories-container {
+            padding-bottom: 40px;
+        }
+
+        .story-card {
+            background: #ffffff;
+            padding: 35px 30px;
+            border-radius: 20px;
+            position: relative;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.04);
+            transition: all 0.4s ease;
+            overflow: visible; 
+            cursor: pointer;
+            border: 1px solid rgba(0,0,0,0.03);
+            border-left: 5px solid transparent;
+            margin-top: 30px; 
+        }
+
+        .story-card:hover {
+            transform: translateY(-8px); 
+            border-left: 5px solid var(--primary);
+            box-shadow: 0 25px 50px rgba(230, 57, 70, 0.15);
+        }
+
+        .story-avatar {
+            width: 70px; height: 70px;
+            background: var(--gradient-red);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 1.5rem;
+            box-shadow: 0 8px 20px rgba(230, 57, 70, 0.3);
+            position: absolute;
+            top: -35px;
+            left: 30px;
+            transition: transform 0.3s;
+        }
+
+        .story-card:hover .story-avatar {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .story-header {
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        .story-header h4 { margin: 0; color: var(--text-main); font-size: 1.2rem; font-weight: 700; }
+        .story-header small {
+            color: var(--primary); font-weight: 600; font-size: 0.85rem;
+            display: block; margin-top: 4px; text-transform: uppercase; letter-spacing: 0.5px;
+        }
+
+        .story-content {
+            color: var(--text-muted); line-height: 1.7; font-size: 0.95rem;
+            position: relative; z-index: 2; margin: 0; font-style: italic;
+        }
+
+        .story-card::after {
+            content: '\f10d'; font-family: "Font Awesome 6 Free"; font-weight: 900;
+            position: absolute; bottom: 20px; right: 25px; font-size: 3rem;
+            color: rgba(0, 0, 0, 0.03); 
+        }
+
+        /* --- BLOGS SECTION CSS --- */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .blog-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+            border-color: rgba(230, 57, 70, 0.2);
+        }
+
+        .blog-image {
+            height: 220px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .blog-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .blog-card:hover .blog-image img {
+            transform: scale(1.1);
+        }
+
+        .blog-content {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .blog-tag {
+            background: rgba(230, 57, 70, 0.1);
+            color: var(--primary);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 30px;
+            align-self: flex-start;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .blog-content h3 {
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+            color: var(--text-main);
+            line-height: 1.4;
+        }
+
+        .blog-content p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            flex: 1;
+        }
+
+        .btn-read-more {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.3s;
+            align-self: flex-start;
+        }
+
+        .btn-read-more:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* --- BLOG MODAL (For Interaction) --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: white;
+            width: 90%;
+            max-width: 700px;
+            max-height: 90vh;
+            border-radius: 20px;
+            overflow-y: auto;
+            position: relative;
+            transform: translateY(50px);
+            transition: transform 0.3s ease;
+            padding: 0;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            height: 250px;
+            position: relative;
+        }
+        
+        .modal-header img {
+            width: 100%; height: 100%; object-fit: cover;
+        }
+
+        .modal-body {
+            padding: 40px;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px; right: 20px;
+            background: white;
+            color: var(--text-main);
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 10;
+            display: flex; align-items: center; justify-content: center;
+            transition: 0.3s;
+        }
+        
+        .modal-close:hover { background: var(--primary); color: white; }
+
+        .modal-body h2 { color: var(--text-main); font-size: 2rem; margin-bottom: 20px; line-height: 1.2; }
+        .modal-body p { color: var(--text-muted); margin-bottom: 15px; font-size: 1.05rem; }
+
+
+        /* --- FAQs SECTION --- */
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto 60px;
+        }
+
+        .faq-item {
+            background: white;
+            margin-bottom: 15px;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .faq-question {
+            padding: 20px 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--text-main);
+            background: white;
+            transition: 0.3s;
+        }
+
+        .faq-question:hover { color: var(--primary); }
+        
+        .faq-question i { transition: 0.3s; }
+        .faq-item.active .faq-question i { transform: rotate(180deg); color: var(--primary); }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            background: #fcfcfc;
+        }
+
+        .faq-answer p {
+            padding: 0 25px 25px 25px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px; /* Adjust based on content length */
+        }
+
+        /* --- FORMS --- */
+        .form-container {
+            max-width: 500px; margin: 0 auto; background: var(--bg-card);
+            padding: 40px; border-radius: 20px; box-shadow: var(--shadow-soft);
+            border: 1px solid var(--border);
+        }
+        .input-group { margin-bottom: 20px; }
+        .input-group label { display: block; font-size: 0.85rem; margin-bottom: 8px; font-weight: 600; }
+        .form-control { width: 100%; padding: 12px 15px; border-radius: 10px; border: 2px solid var(--border); transition: 0.3s; }
+        .form-control:focus { border-color: var(--primary); outline: none; }
+
+        /* --- SEARCH & DONOR CARDS --- */
+        .search-bar {
+            background: var(--bg-card); padding: 25px; border-radius: 15px;
+            box-shadow: var(--shadow-soft); display: flex; gap: 15px; flex-wrap: wrap; 
+            margin-bottom: 40px; border: 1px solid var(--border); align-items: flex-end;
+        }
+        .donor-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+        .donor-card {
+            background: var(--bg-card); border-radius: 15px; padding: 20px;
+            display: flex; align-items: center; gap: 15px; box-shadow: var(--shadow-soft);
+            border: 1px solid var(--border); transition: 0.3s; position: relative; overflow: hidden;
+        }
+        .donor-card:hover { transform: translateY(-5px); border-color: var(--primary); }
+        .blood-drop {
+            width: 50px; height: 50px; background: var(--gradient-red);
+            border-radius: 50% 50% 50% 5px; transform: rotate(-45deg);
+            display: flex; align-items: center; justify-content: center; color: white;
+            font-weight: bold; flex-shrink: 0;
+        }
+        .blood-drop span { transform: rotate(45deg); }
+        .contact-link {
+            display: inline-block; margin-top: 8px; color: var(--primary); text-decoration: none;
+            font-weight: 600; font-size: 0.85rem; padding: 5px 12px;
+            background: rgba(230, 57, 70, 0.1); border-radius: 6px;
+        }
+
+        /* --- FOOTER --- */
+        footer { 
+            background-color: white; 
+            padding: 50px 5% 20px; 
+            margin-top: auto; 
+            border-top: 1px solid var(--border); 
+        }
+        .footer-content { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+            gap: 40px; 
+            margin-bottom: 40px; 
+        }
+        .footer-col h3 { 
+            margin-bottom: 15px; 
+            color: var(--text-main); 
+        }
+        .footer-links a { 
+            display: block; 
+            color: var(--text-muted); 
+            text-decoration: none; 
+            margin-bottom: 10px; 
+            transition: color 0.3s ease, transform 0.3s ease; 
+        }
+        
+        .footer-links a:hover { 
+            color: var(--primary);
+            transform: translateX(5px); 
+        }
+
+        .social-links { 
+            display: flex; 
+            gap: 15px; 
+            margin-top: 20px; 
+        }
+        .social-links a {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+        .social-links a:hover {
+            color: var(--primary);
+            transform: scale(1.1);
+        }
+
+        .copyright { 
+            text-align: center; 
+            padding-top: 20px; 
+            border-top: 1px solid var(--border); 
+            font-size: 0.85rem; 
+            color: var(--text-muted); 
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .nav-links { display: none; flex-direction: column; position: absolute; top: 70px; right: 0; background: white; width: 100%; padding: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+            .nav-links.active { display: flex; }
+            .menu-toggle { display: block; }
+            .search-bar { flex-direction: column; }
+            .search-bar > div, .search-bar button { width: 100%; }
+            
+            .vision-wrapper {
+                flex-direction: column-reverse;
+                text-align: center;
+                gap: 30px;
+            }
+            .stats-row { justify-content: center; }
+            .blob-image { width: 300px; height: 300px; }
+            .vision-text p { margin-left: auto; margin-right: auto; }
+
+            .vision-wrapper:nth-of-type(2) {
+                flex-direction: column; 
+            }
+        }
+
+        /* --- OVERLAY --- */
+        .focus-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.7); z-index: 998;
+            opacity: 0; visibility: hidden; transition: all 0.3s ease; pointer-events: none;
+        }
+        body:has(#home .btn-primary:hover) .focus-overlay { opacity: 1; visibility: visible; }
+        #home .btn-primary { position: relative; z-index: 999; transition: 0.3s; }
+        #home .btn-primary:hover { transform: scale(1.05); box-shadow: 0 0 25px rgba(230, 57, 70, 0.8); }
+    </style>
+</head>
+<body>
+
+    <div class="focus-overlay"></div>
+
+    <div id="blogModal" class="modal-overlay" onclick="closeModal(event)">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal(event)">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="modal-header">
+                <img id="modalImg" src="" alt="Blog Header">
+            </div>
+            <div class="modal-body">
+                <h2 id="modalTitle">Blog Title</h2>
+                <div id="modalText"></div>
+            </div>
+        </div>
+    </div>
+
+    <nav>
+        <div class="logo"><i class="fa-solid fa-heart-pulse"></i> WISDOM </div>
+        <div class="menu-toggle" onclick="toggleMenu()"><i class="fa-solid fa-bars"></i></div>
+        <div class="nav-links" id="navLinks">
+            <button class="nav-btn active" onclick="showPage('home')">Home</button>
+            <button class="nav-btn" onclick="showPage('about')">About Us</button>
+            <button class="nav-btn" onclick="showPage('blogs')">Blogs</button>
+            <button class="nav-btn" onclick="showPage('become')">Become a Donor</button>
+            <button class="nav-btn btn-cta-nav" onclick="showPage('find')">Find a Donor</button>
+        </div>
+    </nav>
+    
+    <section id="home" class="section active">
+        <div class="section-header">
+            <h1>"Save a Life"<br><span>Every Drop Counts.</span></h1>
+            <p>Join the movement. Connect securely with donors and help those in critical need.</p>
+            <br>
+            <button class="btn-primary" onclick="showPage('become')">Start Saving Lives</button>
+        </div>
+
+        <h2 class="section-title">Our Features</h2>
+        <div class="card-row">
+            <div class="feature-card">
+                <div class="icon-box"><i class="fa-solid fa-location-dot"></i></div>
+                <h3>Nearby Search</h3>
+                <p>Find blood donors in your immediate vicinity quickly during emergencies.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-box"><i class="fa-solid fa-shield-heart"></i></div>
+                <h3>Verified Donors</h3>
+                <p>We ensure a safe environment by verifying basic donor details.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-box"><i class="fa-solid fa-bell"></i></div>
+                <h3>Instant Alerts</h3>
+                <p>Donors get notified immediately when a blood request matches their profile.</p>
+            </div>
+        </div>
+
+        <div class="vision-wrapper">
+            <div class="vision-text">
+                <span class="badge-pill">Our Vision</span>
+                <h2>We envision a world without <br><span>shortages.</span></h2>
+                <p>
+                    Imagine a world where no surgery is delayed, and no family has to beg for life-saving blood. 
+                    We are building a chain of kindness, one drop at a time. It's not just about donating blood; 
+                    it's about giving someone another birthday, another anniversary, another chance to smile.
+                </p>
+                <div class="stats-row">
+                    <div class="stat-item">
+                        <h3>5k+</h3>
+                        <small>Lives Saved</small>
+                    </div>
+                    <div class="stat-item">
+                        <h3>100%</h3>
+                        <small>Non-Profit</small>
+                    </div>
+                </div>
+            </div>
+            <div class="vision-visual">
+                <div class="blob-image">
+                    <img src="ss.png" alt="Heart Care">
+                </div>
+                <div class="floating-card">
+                    <i class="fa-solid fa-heart-circle-check"></i>
+                    <span>Safe & Secure</span>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title" style="margin-top: 80px;">Who Can Donate?</h2>
+        <div class="eligibility-grid">
+            <div class="eligibility-card">
+                <div class="eli-icon"><i class="fa-solid fa-address-card"></i></div>
+                <h4>Age Factor</h4>
+                <p>You must be between <strong>18 and 60 years</strong> old to ensure safety for both you and the receiver.</p>
+            </div>
+
+            <div class="eligibility-card">
+                <div class="eli-icon"><i class="fa-solid fa-weight-scale"></i></div>
+                <h4>Weight Check</h4>
+                <p>A minimum weight of <strong>50kg (110lbs)</strong> is required to tolerate the volume of blood taken.</p>
+            </div>
+
+            <div class="eligibility-card">
+                <div class="eli-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                <h4>Time Gap</h4>
+                <p>You must have a gap of at least <strong>3 months</strong> since your last blood donation.</p>
+            </div>
+
+            <div class="eligibility-card">
+                <div class="eli-icon"><i class="fa-solid fa-stethoscope"></i></div>
+                <h4>Health Status</h4>
+                <p>Must be free from major surgeries, HIV, Hepatitis, or other infectious diseases.</p>
+            </div>
+        </div>
+
+        <h2 class="section-title" style="margin-top: 80px;">Real Life Heroes</h2>
+        <div class="heroes-grid">
+            <div class="hero-card">
+                <div class="hero-icon-bubble">
+                    <i class="fa-solid fa-medal"></i>
+                </div>
+                <span class="hero-badge-modern">30+ Donations</span>
+                <h3>Sultan</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">"I donate because I know what it feels like to wait for help. It's my way of giving back."</p>
+            </div>
+            <div class="hero-card">
+                <div class="hero-icon-bubble">
+                    <i class="fa-solid fa-droplet"></i>
+                </div>
+                <span class="hero-badge-modern">Golden Donor</span>
+                <h3>Khizra Javed</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">"A single hour of my time can save three lives. That is the best investment I can make."</p>
+            </div>
+            <div class="hero-card">
+                <div class="hero-icon-bubble">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+                <span class="hero-badge-modern">Organizer</span>
+                <h3>Sapna</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">"Organizing camps in universities helps the youth realize their power to save lives."</p>
+            </div>
+        </div>
+
+        <h2 class="section-title" style="margin-top: 80px;">Frequently Asked Questions</h2>
+        <div class="faq-container">
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">
+                    Is it safe to donate blood?
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes, it is completely safe. We use sterile, disposable needles for every donor. You cannot contract any disease by donating blood.</p>
+                </div>
+            </div>
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">
+                    How long does the process take?
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>The actual donation takes about 10-15 minutes. However, the entire process, including registration and a brief medical checkup, takes about 45 minutes.</p>
+                </div>
+            </div>
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">
+                    Does donating blood make you weak?
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>No. Your body replaces the lost fluid within 24 hours and the red blood cells within a few weeks. You can resume normal activities immediately after.</p>
+                </div>
+            </div>
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">
+                    Can I donate if I am taking medication?
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>It depends on the medication. Please consult with the doctor present at the donation center before donating.</p>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title" style="margin-top: 80px;">Inspiring Stories</h2>
+        <div class="card-row stories-container">
+            <div class="story-card">
+                <div class="story-avatar"><i class="fa-solid fa-user"></i></div>
+                <div class="story-header">
+                    <h4>Ahmed Khan</h4>
+                    <small>Recipient - Lahore</small>
+                </div>
+                <p class="story-content">"Wisdom Blood Donor society connected me to a donor in 15 minutes. They literally saved my life."</p>
+            </div>
+
+            <div class="story-card">
+                <div class="story-avatar"><i class="fa-solid fa-heart-pulse"></i></div>
+                <div class="story-header">
+                    <h4>Sarah Ali</h4>
+                    <small>Donor - Karachi</small>
+                </div>
+                <p class="story-content">"Donating blood makes me feel like a hero. The process was so smooth and easy. I'll do it again!"</p>
+            </div>
+
+            <div class="story-card">
+                <div class="story-avatar"><i class="fa-solid fa-hand-holding-medical"></i></div>
+                <div class="story-header">
+                    <h4>Bilal Raza</h4>
+                    <small>Volunteer - Islamabad</small>
+                </div>
+                <p class="story-content">"Seeing the smiles on patients' faces motivates me to organize camps every month. It's rewarding."</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="blogs" class="section">
+        <div class="section-header">
+            <h1>Wisdom <span>Blogs</span></h1>
+            <p>Read about the science of blood, inspiring donor stories, and the impact of your contributions.</p>
+        </div>
+
+        <div class="blog-grid">
+            <div class="blog-card">
+                <div class="blog-image">
+                    
+
+[Image of ABO blood group system chart]
+
+                    <img src="https://images.unsplash.com/photo-1576086213369-97a306d36557?q=80&w=800&auto=format&fit=crop" alt="Blood cells illustration">
+                </div>
+                <div class="blog-content">
+                    <span class="blog-tag">Science</span>
+                    <h3>Alternate Blood Groups: Understanding Compatibility</h3>
+                    <p>Not all blood is the same. Discover the science behind blood types, rare groups like Bombay Blood, and why knowing your alternative matches can save lives.</p>
+                    <button class="btn-read-more" onclick="openBlog(1)">Read More</button>
+                </div>
+            </div>
+
+            <div class="blog-card">
+                <div class="blog-image">
+                    
+                    <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?q=80&w=800&auto=format&fit=crop" alt="Hands holding heart">
+                </div>
+                <div class="blog-content">
+                    <span class="blog-tag">Community</span>
+                    <h3>The Blood Line: A Tribute to Our Donors</h3>
+                    <p>They don't wear capes, but they are heroes. This is a tribute to the silent warriors who roll up their sleeves to keep the blood line flowing for those in need.</p>
+                    <button class="btn-read-more" onclick="openBlog(2)">Read More</button>
+                </div>
+            </div>
+
+            <div class="blog-card">
+                <div class="blog-image">
+                    
+                    <img src="https://images.unsplash.com/photo-1615461066841-6116e61058f4?q=80&w=800&auto=format&fit=crop" alt="Red blood drop art">
+                </div>
+                <div class="blog-content">
+                    <span class="blog-tag">Emergency</span>
+                    <h3>The Power of O Negative: The Universal Life Saver</h3>
+                    <p>O Negative is known as "Liquid Gold" in the medical world. Learn why this rare blood type is critical in emergency rooms and how you can help.</p>
+                    <button class="btn-read-more" onclick="openBlog(3)">Read More</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="become" class="section">
+        <div class="section-header">
+            <h1>Become a <span>Donor</span></h1>
+            <p>Register today and be ready to help when disaster strikes.</p>
+        </div>
+
+        <div class="form-container">
+            <h3 style="text-align: center; margin-bottom: 20px;">Donor Registration</h3>
+            <form onsubmit="registerDonor(event)">
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" id="regName" class="form-control" placeholder="e.g. Ali Raza" required>
+                </div>
+                <div class="input-group">
+                    <label>Blood Group</label>
+                    <select id="regBloodGroup" class="form-control" required>
+                        <option value="">Select Group</option>
+                        <option value="A+">A+</option>
+                        <option value="A-">A-</option>
+                        <option value="B+">B+</option>
+                        <option value="B-">B-</option>
+                        <option value="O+">O+</option>
+                        <option value="O-">O-</option>
+                        <option value="AB+">AB+</option>
+                        <option value="AB-">AB-</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>City</label>
+                    <input type="text" id="regCity" class="form-control" placeholder="e.g. Lahore" required>
+                </div>
+                <div class="input-group">
+                    <label>Contact Number</label>
+                    <input type="tel" id="regContact" class="form-control" placeholder="e.g. 03xx-xxxxxxx" required>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%;">Register Now</button>
+            </form>
+        </div>
+    </section>
+
+    <section id="find" class="section">
+        <div class="section-header">
+            <h1>Find a <span>Donor</span></h1>
+            <p>Enter the required blood group and location to find available donors instantly.</p>
+        </div>
+
+        <div class="search-bar">
+            <div style="flex: 1;">
+                <label>Blood Group</label>
+                <select id="searchBloodGroup" class="form-control">
+                    <option value="">Any Group</option>
+                    <option value="A+">A+</option>
+                    <option value="A-">A-</option>
+                    <option value="B+">B+</option>
+                    <option value="B-">B-</option>
+                    <option value="O+">O+</option>
+                    <option value="O-">O-</option>
+                    <option value="AB+">AB+</option>
+                    <option value="AB-">AB-</option>
+                </select>
+            </div>
+            <div style="flex: 1;">
+                <label>City/Area</label>
+                <select id="searchCity" class="form-control">
+                    <option value="">Select City</option>
+                    <option value="Karachi">Karachi</option>
+                    <option value="Lahore">Lahore</option>
+                    <option value="Faisalabad">Faisalabad</option>
+                    <option value="Rawalpindi">Rawalpindi</option>
+                    <option value="Peshawar">Peshawar</option>
+                    <option value="Multan">Multan</option>
+                    <option value="Hyderabad">Hyderabad</option>
+                    <option value="Islamabad">Islamabad</option>
+                    <option value="Quetta">Quetta</option>
+                    <option value="Gujranwala">Gujranwala</option>
+                    <option value="Sialkot">Sialkot</option>
+                    <option value="Sargodha">Sargodha</option>
+                    <option value="Bahawalpur">Bahawalpur</option>
+                    <option value="Jhelum">Jhelum</option>
+                    <option value="Rahim Yar Khan">Rahim Yar Khan</option>
+                    <option value="Mardan">Mardan</option>
+                    <option value="Dera Ghazi Khan">Dera Ghazi Khan</option>
+                    <option value="Sukkur">Sukkur</option>
+                    <option value="Larkana">Larkana</option>
+                    <option value="Kasur">Kasur</option>
+                    <option value="Wah Cantt">Wah Cantt</option>
+                    <option value="Nawabshah">Nawabshah</option>
+                    <option value="Okara">Okara</option>
+                    <option value="Mirpur Khas">Mirpur Khas</option>
+                    <option value="Chiniot">Chiniot</option>
+                    <option value="Jhang">Jhang</option>
+                    <option value="Shekhupura">Shekhupura</option>
+                </select>
+            </div>
+            <button class="btn-primary" onclick="searchDonors()" style="padding: 12px 25px; margin-top: 5px;">
+                <i class="fa-solid fa-magnifying-glass"></i> Search
+            </button>
+        </div>
+
+        <h3 style="margin-bottom: 25px; color: var(--text-main);">Available Donors (Simulated)</h3>
+        <div class="donor-grid">
+            <div class="donor-card">
+                <div class="blood-drop"><span>O+</span></div>
+                <div>
+                    <strong>Fahad Malik</strong>
+                    <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;">Karachi - Available now</p>
+                    <a href="tel:03001234567" class="contact-link"><i class="fa-solid fa-phone"></i> Contact</a>
+                </div>
+            </div>
+            <div class="donor-card">
+                <div class="blood-drop"><span>B-</span></div>
+                <div>
+                    <strong>Sana Tariq</strong>
+                    <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;">Lahore - Available in 2 hrs</p>
+                    <a href="tel:03337654321" class="contact-link"><i class="fa-solid fa-phone"></i> Contact</a>
+                </div>
+            </div>
+            <div class="donor-card">
+                <div class="blood-drop"><span>A+</span></div>
+                <div>
+                    <strong>Imran Zafar</strong>
+                    <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;">Islamabad - Available tomorrow</p>
+                    <a href="tel:03211122334" class="contact-link"><i class="fa-solid fa-phone"></i> Contact</a>
+                </div>
+            </div>
+            <div class="donor-card">
+                <div class="blood-drop"><span>AB+</span></div>
+                <div>
+                    <strong>Aisha Qureshi</strong>
+                    <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;">Karachi - Available now</p>
+                    <a href="tel:03450099887" class="contact-link"><i class="fa-solid fa-phone"></i> Contact</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section">
+        <div class="section-header">
+            <h1>Our <span>Mission & Vision</span></h1>
+            <p>We are a non-profit initiative dedicated to bridging the gap between blood donors and recipients in need.</p>
+        </div>
+
+        <div class="vision-wrapper" style="margin-bottom: 80px; text-align: left;">
+            <div class="vision-visual" style="animation: none;">
+                <div class="blob-image" style="width: 350px; height: 350px;">
+                    <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?q=80&w=800&auto=format&fit=crop" alt="Blood Donation Hope">
+                </div>
+                <div class="floating-card" style="left: auto; right: 20px;">
+                    <i class="fa-solid fa-people-carry-box" style="color: var(--primary);"></i> <span>A Global Vision</span>
+                </div>
+            </div>
+            <div class="vision-text" style="animation: none;">
+                <span class="badge-pill">Our Vision</span>
+                <h2>We envision a world without <br><span>shortages.</span></h2>
+                <p>
+                    Imagine a world where no surgery is delayed, and no family has to beg for life-saving blood. 
+                    We are building a chain of kindness, one drop at a time. It's not just about donating blood; 
+                    it's about giving someone another birthday, another anniversary, another chance to smile.
+                </p>
+                <div class="stats-row">
+                    <div class="stat-item">
+                        <h3>5k+</h3>
+                        <small>Lives Saved</small>
+                    </div>
+                    <div class="stat-item">
+                        <h3>100%</h3>
+                        <small>Non-Profit</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="vision-wrapper" style="margin-bottom: 40px; text-align: left;">
+            <div class="vision-text" style="animation: none;">
+                <span class="badge-pill">The Core</span>
+                <h2>How We <span>Work</span></h2>
+                <p>
+                    Wisdom uses a smart, location-based matching algorithm to connect patients with nearby, eligible donors instantly. 
+                    Our platform is free, secure, and entirely focused on emergency response and creating a community of life-savers. 
+                    Every donor profile is manually verified to maintain the highest level of trust and safety.
+                </p>
+                <button class="btn-primary" onclick="showPage('become')">Join Our Cause</button>
+            </div>
+            <div class="vision-visual" style="animation: none;">
+                <div class="blob-image" style="width: 350px; height: 350px;">
+                    <img src="https://images.unsplash.com/photo-1542880022-774d0e88385d?q=80&w=800&auto=format&fit=crop" alt="Volunteer Working">
+                </div>
+                <div class="floating-card" style="left: auto; right: 20px;">
+                    <i class="fa-solid fa-people-carry-box" style="color: var(--primary);"></i>
+                    <span>Community Driven</span>
+                </div>
+            </div>
+        </div>
+        
+        <h2 class="section-title">Meet Our Team</h2>
+        <div class="card-row">
+            <div class="feature-card">
+                <div class="icon-box"><i class="fa-solid fa-user-tie"></i></div>
+                <h3>Zeeshan Anwar</h3>
+                <p>Founder & CEO - Visionary Leader</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-box"><i class="fa-solid fa-laptop-code"></i></div>
+                <h3>Amna Shah</h3>
+                <p>Lead Developer - Tech Innovator</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-box"><i class="fa-solid fa-hands-helping"></i></div>
+                <h3>Farhan Malik</h3>
+                <p>Community Head - Volunteer Coordinator</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <div class="logo" style="margin-bottom: 15px;"><i class="fa-solid fa-heart-pulse"></i> WISDOM </div>
+                <p style="color: var(--text-muted); font-size: 0.9rem; max-width: 90%;">
+                    A non-profit dedicated to connecting life-saving blood donors with patients in critical need, one drop at a time.
+                </p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <div class="footer-links">
+                    <a href="#" onclick="showPage('home')">Home</a>
+                    <a href="#" onclick="showPage('about')">About Us</a>
+                    <a href="#" onclick="showPage('blogs')">Blogs</a>
+                    <a href="#" onclick="showPage('become')">Become a Donor</a>
+                    <a href="#" onclick="showPage('find')">Find a Donor</a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h3>Legal & Support</h3>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">FAQ</a>
+                    <a href="#">Contact Support</a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h3>Contact Info</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 10px;"><i class="fa-solid fa-location-dot" style="color: var(--primary); margin-right: 8px;"></i> PIA Society, Johar Town, Lahore </p>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 10px;"><i class="fa-solid fa-phone" style="color: var(--primary); margin-right: 8px;"></i> +92 300 4516591</p>
+                <p style="color: var(--text-muted); font-size: 0.9rem;"><i class="fa-solid fa-envelope" style="color: var(--primary); margin-right: 8px;"></i> wisdomblooddonor@gmail.com</p>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2025 Wisdom Blood Donor. All Rights Reserved. Designed for a cause.
+        </div>
+    </footer>
+    <script>
+        // Placeholder JavaScript functions (as they were referenced in the HTML)
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        function showPage(pageId) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+            
+            // Update active state in nav buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            const activeBtn = document.querySelector(`.nav-links button[onclick*="'${pageId}'"]`);
+            if(activeBtn) {
+                activeBtn.classList.add('active');
+            }
+
+
+            // Hide mobile menu after selection
+            if (window.innerWidth <= 768) {
+                 document.getElementById('navLinks').classList.remove('active');
+            }
+        }
+
+        function registerDonor(event) {
+            event.preventDefault();
+            alert('Thank you for registering! Your information has been submitted.');
+            // In a real application, you would send this data to a server.
+        }
+
+        function searchDonors() {
+            const bloodGroup = document.getElementById('searchBloodGroup').value;
+            const city = document.getElementById('searchCity').value;
+            alert(`Searching for ${bloodGroup || 'Any'} donors in ${city || 'Any Location'}... (Simulated Search)`);
+            // In a real application, you would filter and display results here.
+        }
+
+        // --- FAQ TOGGLE FUNCTION ---
+        function toggleFaq(element) {
+            // Close all other open FAQs
+            const allFaqs = document.querySelectorAll('.faq-item');
+            allFaqs.forEach(faq => {
+                if (faq !== element) {
+                    faq.classList.remove('active');
+                }
+            });
+            
+            // Toggle the clicked one
+            element.classList.toggle('active');
+        }
+
+        // --- BLOG DATA & INTERACTIVITY ---
+        const blogContentData = {
+            1: {
+                title: "Alternate Blood Groups: Understanding Compatibility",
+                img: "https://images.unsplash.com/photo-1576086213369-97a306d36557?q=80&w=800&auto=format&fit=crop",
+                text: `
+                    <p>When we think of blood groups, we usually think of the ABO system (A, B, AB, O) and the Rh factor (+ or -). But the world of blood types is far more complex and fascinating.</p>
+                    <br>
+                    <strong>The Compatibility Matrix</strong>
+                    <p>Most of us know that O- is the universal donor and AB+ is the universal recipient. But did you know that in emergencies, doctors can sometimes use alternative compatible groups? For example, an A+ patient can receive blood from A+, A-, O+, and O- donors. Understanding these alternative compatibility paths is crucial for blood bank management during shortages.</p>
+                    <br>
+                    <strong>Rare Blood Groups</strong>
+                    <p>Beyond ABO, there are rare phenotypes like the "Bombay Blood Group" (hh), lacking the H antigen found in O blood. People with this group can only receive blood from other Bombay donors. This highlights why diverse donor registries are vital—someone, somewhere, might be the only match for a patient in need.</p>
+                `
+            },
+            2: {
+                title: "The Blood Line: A Tribute to Our Donors",
+                img: "https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?q=80&w=800&auto=format&fit=crop",
+                text: `
+                    <p>They don't wear capes, they don't fly, and they rarely make the headlines. Yet, they are the true heroes of our society. This post is a tribute to the silent warriors—the blood donors.</p>
+                    <br>
+                    <strong>The Gift of Life</strong>
+                    <p>Every time a donor walks into a center, they are giving a part of themselves to a stranger. They don't know who will receive it—a child with thalassemia, a mother in labor, or a victim of a road accident. All they know is that their blood line is becoming a lifeline.</p>
+                    <br>
+                    <strong>Beyond the Needle</strong>
+                    <p>It's not just about the pint of blood. It's about the time taken out of a busy schedule, the overcoming of fear of needles, and the commitment to stay healthy for the sake of others. To our Wisdom Blood Donors: Thank you. You are the heartbeat of humanity.</p>
+                `
+            },
+            3: {
+                title: "The Power of O Negative: The Universal Life Saver",
+                img: "https://images.unsplash.com/photo-1615461066841-6116e61058f4?q=80&w=800&auto=format&fit=crop",
+                text: `
+                    <p>In the medical world, O Negative blood is often referred to as "Liquid Gold." But why is this specific blood type so precious?</p>
+                    <br>
+                    <strong>Universal Donor Status</strong>
+                    <p>Red blood cells from O Negative donors carry no A, B, or Rh antigens. This means they can be safely transfused into almost any patient, regardless of their own blood type. In trauma situations where there is no time to test a patient's blood type, O Negative is the go-to solution to prevent fatal reactions.</p>
+                    <br>
+                    <strong>The Scarcity Problem</strong>
+                    <p>Despite its critical importance, only about 7% of the population has O Negative blood. This rarity makes it the first blood type to run out during shortages. If you are O Negative, your donation is not just helpful—it is absolutely essential for emergency response teams everywhere.</p>
+                `
+            }
+        };
+
+        function openBlog(id) {
+            const modal = document.getElementById('blogModal');
+            const data = blogContentData[id];
+            
+            if(data) {
+                document.getElementById('modalTitle').textContent = data.title;
+                document.getElementById('modalImg').src = data.img;
+                document.getElementById('modalText').innerHTML = data.text;
+                modal.classList.add('active');
+            }
+        }
+
+        function closeModal(event) {
+            // Close if clicking the close button or the overlay background
+            if (event.target.classList.contains('modal-overlay') || event.target.closest('.modal-close')) {
+                document.getElementById('blogModal').classList.remove('active');
+            }
+        }
+
+        // Initialize to home page on load (if not already active)
+        document.addEventListener('DOMContentLoaded', () => {
+            if (!document.querySelector('.section.active')) {
+                showPage('home');
+            }
+        });
+    </script>
+</body>
+</html>
